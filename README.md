@@ -17,7 +17,7 @@ Open http://127.0.0.1:4180. The site is plain HTML, CSS and JavaScript, with no 
 | Path | What it holds |
 |---|---|
 | `site/` | The website. All wording is in `site/data.js`. |
-| `site/film/` | The scroll film. These are preview videos with few frames, to be replaced by the Full HD render. |
+| `site/film/` | The scroll film. These are 1280 px preview videos with 47 frames per scene, to be replaced by the Full HD render. |
 | `film/` | Blender scenes and the video encoder. |
 | `journey-film-v2.ipynb` | Google Colab notebook that renders the Full HD film. |
 | `prerender.mjs` | Run `npm run prerender` after editing the stages or services in `site/data.js`. |
