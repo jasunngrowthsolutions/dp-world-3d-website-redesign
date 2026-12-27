@@ -1,0 +1,21 @@
+{
+  "name": "journey-of-global-trade",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4180 -d site",
+    "prerender": "node prerender.mjs",
+    "three": "esbuild tools/three-entry.js --bundle --minify --format=esm --outfile=site/lib/three.js",
+    "globe": "node tools/globe.mjs",
+    "test": "node tests/flow.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "d3-geo": "^3.1.1",
+    "esbuild": "*",
+    "playwright": "*",
+    "three": "0.188.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

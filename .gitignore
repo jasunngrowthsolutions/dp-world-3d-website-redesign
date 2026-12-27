@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+.env*
+*.log
+frames/
+frames-v2/
+tests/out/
+*.zip
