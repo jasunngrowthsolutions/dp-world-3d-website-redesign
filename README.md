@@ -53,6 +53,7 @@ The main page (`site/index.html`) is one real-time 3D journey driven by scroll: 
 - Build: `npm i --no-save three@0.188 esbuild`, then `npm run ride`.
 - Models: `tools/export_parts.py` (Blender), then `tools/pack_glb.mjs`. Textures: `tools/make_textures.py site/live`.
 - Tests: serve `site/` on port 4180, then `node tests/live.cjs` (the ride) and `node tests/flow.cjs` (packer, routes, brief). Still pictures: `node tests/still.cjs 1440 810 out -2.7 6.9f 17.3`.
+- Steadiness on phones: `node tests/flicker.cjs` scores flicker between frames (lower is better), `node tests/scroll.cjs` looks for empty frames and backward steps.
 - Places in the journey are numbers from -2.7 (factory) to 17.3 (front door).
 - Not measured yet: speed on real phones and graphics cards, Safari and Firefox.
 
