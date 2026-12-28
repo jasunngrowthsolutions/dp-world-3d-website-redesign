@@ -4,8 +4,10 @@ const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:re
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
 const store={get(k){try{return JSON.parse(localStorage[k])}catch{}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
 
-// ---------- services
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),t=a&&document.getElementById(a.hash.slice(1));if(t?.parentNode?.id==='stages'){e.preventDefault();scrollTo({top:t.offsetTop+$('#stages').offsetTop+(t.id==='start'?0:innerHeight*.4),behavior:'auto'})}});
+// ---------- header
+const hd=$('#top'),nav=$('#nav'),mb=$('#menu'),jr=$('#journey');const shut=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false)};
+mb.onclick=()=>mb.setAttribute('aria-expanded',nav.classList.toggle('open'));nav.onclick=e=>e.target.closest('a')&&shut();addEventListener('keydown',e=>e.key==='Escape'&&shut());
+const solid=()=>hd.classList.toggle('solid',jr.getBoundingClientRect().bottom<90);addEventListener('scroll',solid,{passive:true});solid();
 
 // ---------- brief
 $('#p-need').append(...needs.map((n,i)=>el('label',{},el('input',{type:'checkbox',id:'n'+i,value:n}),el('span',{textContent:n}))));

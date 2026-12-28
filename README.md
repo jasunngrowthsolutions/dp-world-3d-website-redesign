@@ -45,11 +45,15 @@ After changing a scene, run `python film/make_notebook.py` to update the Colab n
 
 three.js (MIT), Big Shoulders and Public Sans (SIL Open Font License). Licence texts are in `licences/`. Globe land shapes come from Natural Earth through world-atlas. All 3D scenes are original.
 
-## Live 3D sample
+## The live 3D journey
 
-`site/live.html` is one real-time 3D world (Three.js) with one unbroken camera move driven by scroll.
+The main page (`site/index.html`) is one real-time 3D journey driven by scroll: factory, port, ship, storm, customs scan, railway, warehouse, front door.
 
-- Source: `live/main.js` and `live/glsl.js`. Build: `npm i --no-save three@0.188 esbuild && npx esbuild live/main.js --bundle --minify --format=esm --outfile=site/live/app.js`
-- Models: `tools/export_parts.py` (Blender) then `tools/pack_glb.mjs`. Textures: `tools/make_textures.py site/live`
-- Tests: serve `site/` on port 4180, then `node tests/live.cjs`. Still pictures: `node tests/still.cjs 1440 810 out 0 2.7 6.9f 10`
-- Status: a sample. Speed on real phones and graphics cards has not been measured yet.
+- Source: `live/main.js` (engine, port and sea), `live/sets.js` (the other places), `live/glsl.js` (sky, water, rain, picture).
+- Build: `npm i --no-save three@0.188 esbuild`, then `npm run ride`.
+- Models: `tools/export_parts.py` (Blender), then `tools/pack_glb.mjs`. Textures: `tools/make_textures.py site/live`.
+- Tests: serve `site/` on port 4180, then `node tests/live.cjs` (the ride) and `node tests/flow.cjs` (packer, routes, brief). Still pictures: `node tests/still.cjs 1440 810 out -2.7 6.9f 17.3`.
+- Places in the journey are numbers from -2.7 (factory) to 17.3 (front door).
+- Not measured yet: speed on real phones and graphics cards, Safari and Firefox.
+
+`site/film.html` keeps the earlier pre-rendered film version. It is not linked from the site.

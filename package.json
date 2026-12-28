@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "ride": "esbuild live/main.js --bundle --minify --format=esm --outfile=site/live/app.js",
     "start": "python3 -m http.server 4180 -d site",
     "prerender": "node prerender.mjs",
     "three": "esbuild tools/three-entry.js --bundle --minify --format=esm --outfile=site/lib/three.js",

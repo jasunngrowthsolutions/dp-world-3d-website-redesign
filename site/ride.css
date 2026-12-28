@@ -1,0 +1,35 @@
+/* the live journey */
+.cap h1,.cap h2{letter-spacing:-.005em}.js header:not(.solid){background:linear-gradient(180deg,rgba(8,18,24,.6),rgba(8,18,24,0));backdrop-filter:none}
+#journey{height:2500vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:var(--deep)}#stage:active{cursor:grabbing}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70vw 62vh at 0 100%,rgba(8,18,24,.78),rgba(8,18,24,.42) 48%,rgba(8,18,24,0)),linear-gradient(0deg,rgba(8,18,24,.62),rgba(8,18,24,0) 24%),linear-gradient(180deg,rgba(8,18,24,.5),rgba(8,18,24,0) 16%)}
+.cap{position:absolute;left:clamp(18px,5vw,72px);bottom:calc(100lvh - 100svh + 104px);max-width:min(43vw,620px);opacity:0;pointer-events:none;will-change:opacity,transform}
+.cap:first-of-type{opacity:1}
+.cap h1,.cap h2{font-size:clamp(46px,6.1vw,104px)}
+.cap p{margin-top:16px;font-size:clamp(17px,1.4vw,20px);max-width:30em;text-shadow:0 1px 14px rgba(8,18,24,.8)}
+.cap .do{font-weight:700;color:#ffd2bf}.t{display:none}.cap.on .btn{pointer-events:auto}
+@media(pointer:coarse){.t{display:inline}.m{display:none}}
+.tag{position:absolute;left:0;top:0;margin:0;opacity:0;pointer-events:none;font-size:15px;line-height:1.35;width:max-content;max-width:210px;text-shadow:0 0 12px rgba(8,18,24,.95),0 1px 3px rgba(8,18,24,.8)}
+.tag b{display:block;font:800 21px/1.1 Shoulders,sans-serif}
+.tag::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(242,84,27,.3)}
+.tag{padding:26px 0 0 14px;background:linear-gradient(#fff,#fff) 0 0/1.5px 52px no-repeat}
+.tag.left{margin-left:-210px;text-align:right;padding:26px 14px 0 0;width:210px;background-position:100% 0}.tag.left::before{left:auto;right:-5px}
+#line{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:calc(100lvh - 100svh + 14px + env(safe-area-inset-bottom));display:flex;gap:6px}
+#line button{display:block;background:none!important;color:#fff;transform:none!important;flex:1;min-height:44px;padding:0;text-align:left;font-size:14px;font-weight:600;position:relative;opacity:.78}
+#line button::before,#line button::after{content:"";position:absolute;left:0;top:4px;height:3px;width:100%;background:rgba(255,255,255,.34)}#line button::after{background:var(--orange);transform:scaleX(var(--p,0));transform-origin:0 0}
+#line button[aria-current=step],#line button:hover{opacity:1}
+
+.cap img{display:none}#stage button#snd,#where{position:absolute;bottom:calc(100lvh - 100svh + 62px + env(safe-area-inset-bottom));font-size:15px;font-weight:600;text-shadow:0 1px 14px rgba(8,18,24,.9)}
+#where{left:clamp(18px,5vw,72px);line-height:44px}#stage button#snd{right:clamp(18px,5vw,72px);background:none;border:0;color:#fff;min-height:44px;padding:0;width:auto;flex:none}
+.cap{bottom:calc(100lvh - 100svh + 124px + env(safe-area-inset-bottom))}
+/* no graphics card or no script: the same story as a plain page */
+html:not(.js) #journey{height:auto}html:not(.js) #stage{position:static;height:auto;padding:90px 0 40px;color:#fff}html:not(.js) :is(#world,.shade,#tags,#line,.do,#snd,#where){display:none}html:not(.js) .cap{position:static;opacity:1;max-width:900px;padding:26px clamp(18px,5vw,72px);transform:none!important}html:not(.js) .cap img{display:block;height:auto;margin-bottom:22px;border-radius:4px}
+#stage{color:#fff}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .shade{background:linear-gradient(0deg,rgba(8,18,24,.92),rgba(8,18,24,.66) 26%,rgba(8,18,24,0) 50%),linear-gradient(180deg,rgba(8,18,24,.55),rgba(8,18,24,0) 15%)}
+ .cap{right:18px;max-width:560px;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.cap h1,.cap h2{font-size:clamp(42px,12.4vw,76px)}.cap p{margin-top:12px;font-size:17px}
+ #line{gap:4px}#line button{font-size:0}#line button[aria-current=step]{font-size:14px;white-space:nowrap}#line button:last-child[aria-current=step]{direction:rtl}
+ #where,#stage button#snd{font-size:14px}.cap{bottom:calc(100lvh - 100svh + 112px + env(safe-area-inset-bottom))}.tag{font-size:14px;max-width:170px}.tag.left{width:170px;margin-left:-170px}}
+@media(min-width:761px) and (max-width:1100px) and (min-aspect-ratio:1/1){#line button{font-size:13px}}
+@media(max-height:520px) and (orientation:landscape){.cap{bottom:104px;max-width:46vw}.cap h1,.cap h2{font-size:36px}.cap p{font-size:15px;margin-top:8px}.tag{display:none}}
