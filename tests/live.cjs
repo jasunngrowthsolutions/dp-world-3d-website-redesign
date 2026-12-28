@@ -1,0 +1,14 @@
+// Runs the live journey for real: loads it, scrolls it, and checks the fallbacks. CI-friendly, no graphics card needed.
+const {chromium,devices}=require('playwright');const URL=process.env.URL||'http://127.0.0.1:4180/live.html';let bad=0;const ok=(n,v,x='')=>{console.log(v?'pass':'FAIL',n,x);if(!v)bad++};
+const G=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'];
+const run=async(name,opt,args=G)=>{const b=await chromium.launch({args});const c=await b.newContext(opt),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));p.on('requestfailed',r=>er.push('failed '+r.url()));await p.goto(URL,{waitUntil:'domcontentloaded'});return{b,p,er,name}};
+const ride=async(name,opt)=>{const{b,p,er}=await run(name,opt);await p.waitForFunction(()=>document.documentElement.classList.contains('ready'),null,{timeout:80000});ok(name+' opens',true);
+ const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(name+' no sideways scroll',o<=0,o);
+ const go=async f=>{await p.evaluate(f=>{const e=document.querySelector('#ride');scrollTo({top:(e.offsetHeight-innerHeight)*f,behavior:'instant'})},f);await p.waitForFunction(f=>{const c=[...document.querySelectorAll('#line button')],n=c.findIndex(x=>x.getAttribute('aria-current')==='step');return n===f},f===.68?5:7,{timeout:45000})};
+ await go(.68);ok(name+' scroll reaches the storm',true);
+ await p.mouse.move(opt.viewport.width*.6,opt.viewport.height*.3);await p.mouse.down();await p.mouse.up();
+ await go(1);await p.waitForFunction(()=>{const e=[...document.querySelectorAll('.cap')].at(-1);return +e.style.opacity>.9},null,{timeout:45000});ok(name+' scroll reaches morning',true);
+ const h=await p.evaluate(()=>[...document.querySelectorAll('header a,header button,#line button,.cap.on a')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).length);ok(name+' touch targets 44px',h===0,h);
+ ok(name+' no errors',er.length===0,er.join(' | ').slice(0,300));await b.close()};
+const plain=async(name,opt,args)=>{const{b,p,er}=await run(name,opt,args);await p.waitForTimeout(1500);const v=await p.evaluate(()=>[...document.querySelectorAll('.cap')].filter(e=>getComputedStyle(e).opacity==='1'&&getComputedStyle(e).position==='static').length);ok(name+' shows all 8 parts as a page',v===8,v);await b.close()};
+Promise.all([ride('desktop',{viewport:{width:640,height:400}}),ride('phone',{viewport:{width:320,height:640},hasTouch:true,isMobile:true}),ride('less motion',{viewport:{width:480,height:300},reducedMotion:'reduce'}),plain('no 3D',{viewport:{width:390,height:844}},['--disable-gpu','--disable-3d-apis','--disable-webgl','--disable-software-rasterizer']),plain('no script',{viewport:{width:390,height:844},javaScriptEnabled:false})].map(x=>x.catch(e=>ok(e.message.slice(0,200),false)))).then(()=>{console.log(bad?bad+' failed':'all passed');process.exit(bad?1:0)});

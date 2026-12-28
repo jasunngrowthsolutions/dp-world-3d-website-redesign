@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Journey of Global Trade: live 3D sample</title>
+<meta name="description" content="Ride with one container from the quay, through a storm at sea, to a new morning. A live 3D website concept by JASUNN Growth Solutions.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a171d">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="live/live.css">
+<noscript><link rel="stylesheet" href="live/noscript.css"></noscript>
+</head>
+<body>
+<a class="skip" href="#after">Skip the ride</a>
+<div id="load" role="status"><div class="hook" aria-hidden="true"><i></i><b></b></div><p>Lifting the world into place <span id="pct">0</span>%</p></div>
+
+<header>
+  <a class="brand" href="#ride">The Journey of Global Trade</a>
+  <button id="snd" type="button" aria-pressed="false">Sound off</button>
+  <a class="cta" href="index.html#plan">Plan a shipment</a>
+</header>
+
+<main>
+<section id="ride" aria-label="Ride with the container">
+  <div id="stage">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div id="tags" aria-hidden="true">
+      <p class="tag" data-a="1.55" data-b="2.6" data-on="spreader"><b>Spreader</b>Locks onto all four corners</p>
+      <p class="tag" data-a="3.72" data-b="4.42" data-on="slot"><b>Reserved slot</b>Chosen before the ship arrived</p>
+      <p class="tag" data-a="4.95" data-b="5.7" data-on="ours"><b>Our box</b>One among about 1,500 here</p>
+      <p class="tag" data-a="9.5" data-b="11" data-on="ours"><b>Our box</b>Still in its seat</p>
+      <p class="tag" data-a="6.6" data-b="7.2" data-on="bridge"><b>Bridge</b>Someone is on watch all night</p>
+      <p class="tag" data-a="8.3" data-b="8.85" data-on="carton"><b>Your order</b>Strapped in, not moving</p>
+    </div>
+    <div class="cap" data-a="0" data-b="1.05"><h1>Follow one container.</h1><p>Scroll and ride with it. Drag to look around.</p></div>
+    <div class="cap" data-a="1.2" data-b="2.25"><h2>The crane takes hold.</h2><p>A steel frame drops onto the roof. Four locks turn, and the box is ready to fly.</p></div>
+    <div class="cap" data-a="2.45" data-b="3.4"><h2>Now you fly.</h2><p>More than thirty metres above the quay, on nothing but steel rope.</p></div>
+    <div class="cap" data-a="3.6" data-b="4.6"><h2>Every box has a seat.</h2><p>Bay, row and tier. The crane lowers yours into the one place planned for it.</p></div>
+    <div class="cap" data-a="4.85" data-b="5.75"><h2>Then the land lets go.</h2><p>Weeks of open water lie ahead.</p></div>
+    <div class="cap" data-a="6.1" data-b="7.45"><h2>Some nights look like this.</h2><p>Steel rods and corner locks hold the stacks while the ship climbs every wave.</p><p class="do"><span class="m">Click</span><span class="t">Tap</span> the sky for lightning</p></div>
+    <div class="cap" data-a="8.2" data-b="8.92"><h2>Inside, all is calm.</h2><p>Packed tight and tied down, the cargo rides out the storm.</p></div>
+    <div class="cap" data-a="9.3" data-b="10"><h2>Morning. Land ahead.</h2><p>Same box, same seal, new country.</p><p class="go"><a class="btn" href="index.html#plan">Plan a shipment</a></p></div>
+    <nav id="line" aria-label="Jump to a part of the journey">
+      <button type="button" data-t="0" data-go="0">Quay</button><button type="button" data-t="1.1" data-go="1.75">Crane</button><button type="button" data-t="2.3" data-go="2.9">Lift</button><button type="button" data-t="3.5" data-go="4.1">Load</button><button type="button" data-t="4.7" data-go="5.3">Sail</button><button type="button" data-t="5.9" data-go="6.8">Storm</button><button type="button" data-t="8.05" data-go="8.6">Inside</button><button type="button" data-t="9.05" data-go="10">Morning</button>
+    </nav>
+  </div>
+</section>
+
+<section id="after">
+  <div class="wrap">
+    <h2>This is a sample.</h2>
+    <p>It shows the crane, the ship and the storm. The finished journey would start at the factory and end at the front door, in one unbroken move.</p>
+    <p class="row"><a class="btn" href="#ride">Ride again</a><a class="alt" href="index.html">See the film version</a></p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p>Independent design concept. Not connected to, or endorsed by, any port operator or shipping line. The container number and shipment are fictional. All 3D scenes are original.</p>
+  <p>Made by <a href="https://jasunngrowthsolutions.com">JASUNN Growth Solutions</a><br><a href="https://jasunngrowthsolutions.com/contact">Want a website like this?</a></p>
+</div></footer>
+<script type="module" src="live/app.js"></script>
+</body>
+</html>
