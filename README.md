@@ -17,7 +17,7 @@ Open http://127.0.0.1:4180. The site is plain HTML, CSS and JavaScript, with no 
 | Path | What it holds |
 |---|---|
 | `site/` | The website. All wording is in `site/data.js`. |
-| `site/film/` | The scroll film. These are 1280 px preview videos with 47 frames per scene, to be replaced by the Full HD render. |
+| `site/film/` | The scroll film, 121 frames per scene: Full HD `.mp4`, 1280 px `-s.mp4` for phones and `.webm` as a fallback. |
 | `film/` | Blender scenes and the video encoder. |
 | `journey-film-v2.ipynb` | Google Colab notebook that renders the Full HD film. |
 | `prerender.mjs` | Run `npm run prerender` after editing the stages or services in `site/data.js`. |
@@ -36,6 +36,8 @@ python film/film.py lift --frames 47 --w 1280 --h 720 --samples 12 --out frames
 ```bash
 bash film/encode.sh frames site
 ```
+
+`film/from-hd.sh <folder of Full HD videos> site` makes the website video set from the Colab render.
 
 After changing a scene, run `python film/make_notebook.py` to update the Colab notebook.
 

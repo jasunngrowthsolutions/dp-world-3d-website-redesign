@@ -140,3 +140,8 @@ footer .wrap{position:relative;z-index:2;padding-block:min(38vh,380px) 36px}.big
 }
 @media(max-height:560px) and (min-width:701px){.film .say h1,.film .say h2{font-size:48px}.film .say{padding-bottom:104px!important}.film #waybill{height:76px;margin-top:-76px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#load{display:none!important}}
+/* scenes where the orange box travels left of centre: words go to the right */
+@media(min-width:901px) and (min-height:561px){
+ .film :is(#lift,#ware,#deliver) .say{padding-left:61vw;padding-right:3vw;background:radial-gradient(46vw 52vh at 82% 74%,rgba(8,18,24,.74),rgba(8,18,24,.56) 50%,rgba(8,18,24,0))}
+ .film :is(#lift,#ware,#deliver) .say h2{font-size:clamp(46px,5.6vw,96px);max-width:none}
+}
